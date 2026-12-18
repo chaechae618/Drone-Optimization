@@ -1,0 +1,9 @@
+﻿규칙,저장값과_완전일치_병원수,일치율(%),전체합계,최대절대차
+quantile(linear) + ceil,363,99.2,7457.0,8.0
+"quantile(0.95, higher)",332,90.7,7500.0,8.0
+quantile(linear) + round,310,84.7,7404.0,8.0
+"quantile(0.95, nearest)",301,82.2,7413.0,8.0
+"quantile(0.95, midpoint)",248,67.8,7376.5,9.0
+"quantile(0.95, linear)",235,64.2,7396.2,8.3
+quantile(linear) + floor,235,64.2,7328.0,9.0
+"quantile(0.95, lower)",233,63.7,7253.0,12.0

@@ -1,0 +1,7 @@
+﻿Model,Silhouette
+KMeans (k=3),0.4559328812541268
+"Weighted KMeans (k=3, Q95)",0.454492775910632
+Agglomerative-Ward (k=3),0.4349687437655641
+GMM (k=3),0.4377191210007116
+Spectral (k=3),0.45154952992192643
+Fuzzy C-means (k=3),0.45476043356177825

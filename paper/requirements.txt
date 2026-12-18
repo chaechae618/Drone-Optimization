@@ -1,0 +1,10 @@
+pandas
+numpy
+scipy
+scikit-learn
+scikit-learn-extra
+scikit-fuzzy
+hdbscan
+haversine
+geopandas
+matplotlib

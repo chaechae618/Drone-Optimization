@@ -1,0 +1,37 @@
+﻿시나리오,구성,클러스터,필요대수,Wingcopter_대수,DJI_대수
+"Case 1 (적재O, 충전O)",균일-Wingcopter 198,0,5,,
+"Case 1 (적재O, 충전O)",균일-Wingcopter 198,1,4,,
+"Case 1 (적재O, 충전O)",균일-Wingcopter 198,2,6,,
+"Case 1 (적재O, 충전O)",균일-DJI FlyCart30,0,3,,
+"Case 1 (적재O, 충전O)",균일-DJI FlyCart30,1,2,,
+"Case 1 (적재O, 충전O)",균일-DJI FlyCart30,2,4,,
+"Case 1 (적재O, 충전O)",하이브리드,0,4,2.0,2.0
+"Case 1 (적재O, 충전O)",하이브리드,1,2,1.0,1.0
+"Case 1 (적재O, 충전O)",하이브리드,2,4,2.0,2.0
+"Case 2 (적재O, 충전X)",균일-Wingcopter 198,0,4,,
+"Case 2 (적재O, 충전X)",균일-Wingcopter 198,1,3,,
+"Case 2 (적재O, 충전X)",균일-Wingcopter 198,2,5,,
+"Case 2 (적재O, 충전X)",균일-DJI FlyCart30,0,3,,
+"Case 2 (적재O, 충전X)",균일-DJI FlyCart30,1,2,,
+"Case 2 (적재O, 충전X)",균일-DJI FlyCart30,2,3,,
+"Case 2 (적재O, 충전X)",하이브리드,0,3,1.0,2.0
+"Case 2 (적재O, 충전X)",하이브리드,1,2,1.0,1.0
+"Case 2 (적재O, 충전X)",하이브리드,2,4,2.0,2.0
+"Case 3 (적재X, 충전O)",균일-Wingcopter 198,0,2,,
+"Case 3 (적재X, 충전O)",균일-Wingcopter 198,1,1,,
+"Case 3 (적재X, 충전O)",균일-Wingcopter 198,2,2,,
+"Case 3 (적재X, 충전O)",균일-DJI FlyCart30,0,2,,
+"Case 3 (적재X, 충전O)",균일-DJI FlyCart30,1,1,,
+"Case 3 (적재X, 충전O)",균일-DJI FlyCart30,2,2,,
+"Case 3 (적재X, 충전O)",하이브리드,0,2,1.0,1.0
+"Case 3 (적재X, 충전O)",하이브리드,1,2,1.0,1.0
+"Case 3 (적재X, 충전O)",하이브리드,2,2,1.0,1.0
+"Case 4 (적재X, 충전X)",균일-Wingcopter 198,0,2,,
+"Case 4 (적재X, 충전X)",균일-Wingcopter 198,1,1,,
+"Case 4 (적재X, 충전X)",균일-Wingcopter 198,2,2,,
+"Case 4 (적재X, 충전X)",균일-DJI FlyCart30,0,2,,
+"Case 4 (적재X, 충전X)",균일-DJI FlyCart30,1,1,,
+"Case 4 (적재X, 충전X)",균일-DJI FlyCart30,2,2,,
+"Case 4 (적재X, 충전X)",하이브리드,0,2,1.0,1.0
+"Case 4 (적재X, 충전X)",하이브리드,1,2,1.0,1.0
+"Case 4 (적재X, 충전X)",하이브리드,2,2,1.0,1.0

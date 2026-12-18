@@ -1,0 +1,10 @@
+﻿Model,n_clusters,silhouette,n_noise
+"KMeans (k=3, baseline)",3,0.4559,0
+"Weighted KMeans (k=3, Q95 가중)",3,0.4545,0
+"Agglomerative (ward, k=3)",3,0.435,0
+GMM (k=3),3,0.4377,0
+Spectral Clustering (k=3),3,0.4515,0
+Fuzzy C-means (k=3),3,0.4548,0
+DBSCAN (최적 eps=0.05),5,0.9162,331
+"Mean Shift (bandwidth=0.0674, k 자동)",2,0.5144,0
+Affinity Propagation (k 자동),14,0.4592,0
