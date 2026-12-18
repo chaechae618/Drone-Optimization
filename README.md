@@ -8,7 +8,7 @@ Compared with the three existing blood centres, the optimised stations cut total
 | | |
 | --- | --- |
 | Paper | Lee, C., Lee, C., Jung, H., You, J., Chang, H., Kim, H. L. (2026). *Designing a Decision Support System for Drone-Based Emergency Blood Delivery: A Data-Driven Optimization Framework for Station Placement and Fleet Sizing in Seoul.* Asia Pacific Journal of Information Systems, 36(4), 826–854. [doi:10.14329/apjis.2026.36.4.826](https://doi.org/10.14329/apjis.2026.36.4.826) |
-| Context | 2024 CO-Data Station data science competition, team Mustang Spinach (5 students), then revision into the APJIS paper (accepted September 5, 2026) |
+| Context | 2024 CO-Data Station data science competition, team Mustang Spinach (5 students), June to December 2024, then revision into the APJIS paper (accepted September 5, 2026) |
 | My role | First author. Data processing and demand modelling, optimisation modelling, drone simulation and fleet sizing, and the full re-verification of every table during review |
 | Award | 2024 CO-Data Station, Council President's Award (7th overall) |
 | Stack | Python, pandas, SciPy (KDE), PuLP and CBC (MCLP), scikit-learn (K-means), GeoPandas, haversine |
