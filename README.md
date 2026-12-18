@@ -44,6 +44,7 @@ Two facts from five years of Korean Red Cross data shaped everything:
 ## 🏗️ Architecture
 
 ```mermaid
+%%{init: {"htmlLabels": false}}%%
 flowchart LR
     A[("🗃️ 937,409 release records<br/>2020 to 2024")]:::store --> B["🏥 366 hospitals<br/>2023 baseline"]:::input
     B --> C["📈 Q95 daily demand<br/>plan for the bad day"]:::rule
