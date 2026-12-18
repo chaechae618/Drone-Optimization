@@ -1,9 +1,18 @@
-Drone-Based Emergency Blood Delivery in Seoul
-=============================================
+<div align="center">
 
-Where should drone stations for emergency blood delivery go in Seoul, and how many drones does each need? This project answers both from five years of real blood release records (937,409 rows from the Korean Red Cross) and 366 Seoul hospitals. Candidate sites come from demand density (KDE) and coverage optimisation (MCLP), hospitals are split into three service regions (K-means), and each region gets the station that minimises peak-demand-weighted distance. Two commercial drones are then simulated with their real range, speed, payload, loading and charging times.
+# 🚁 Drone Blood Delivery for Seoul
 
-Compared with the three existing blood centres, the optimised stations cut total delivery distance by **39.8 % for the Wingcopter 198 and 34.0 % for the DJI FlyCart30**. All 366 hospitals are within the Wingcopter's range, and **15 Wingcopter 198 or 9 DJI FlyCart30 drones** cover peak daily demand with loading and charging included. The work started as a data science competition entry and became a first-author journal paper.
+### Where to put drone stations for emergency blood, and how many drones it takes on the busiest day
+
+<img src="https://img.shields.io/badge/Paper-APJIS%202026-1D4ED8?style=for-the-badge" alt="Paper APJIS 2026"> <img src="https://img.shields.io/badge/Award-Council%20President-F59E0B?style=for-the-badge" alt="Award Council President"> <img src="https://img.shields.io/badge/Optimisation-KDE%2C%20MCLP%2C%20K--means-059669?style=for-the-badge" alt="Optimisation KDE, MCLP, K-means"> <img src="https://img.shields.io/badge/Python-PuLP-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python PuLP">
+
+[Paper](https://doi.org/10.14329/apjis.2026.36.4.826) &nbsp;|&nbsp; [Journey](docs/JOURNEY.md)
+
+</div>
+
+| 🎯 Problem | 🛠️ What I built | 📈 Result |
+|:--|:--|:--|
+| All of Seoul's blood reaches hospitals by road from three centres, some hospitals 13.73 km away, while demand spikes without warning | A pipeline from 937,409 real release records to peak demand, station placement and fleet size, checked by drone simulation | Delivery distance **-39.8 %** (Wingcopter 198) and **-34.0 %** (DJI FlyCart30)<br>All **366** hospitals in range<br>**15** or **9** drones cover peak days<br>📄 First-author APJIS paper |
 
 | | |
 | --- | --- |
@@ -13,20 +22,47 @@ Compared with the three existing blood centres, the optimised stations cut total
 | Award | 2024 CO-Data Station, Council President's Award (7th overall) |
 | Stack | Python, pandas, SciPy (KDE), PuLP and CBC (MCLP), scikit-learn (K-means), GeoPandas, haversine |
 
-Why this project
-----------------
+## 💡 Why this exists
 
-Blood is perishable (platelets last seven days) and hospital demand spikes without warning, yet every unit in Seoul reaches hospitals by road from three regional blood centres. In traffic, an emergency delivery is only as fast as the slowest road. Drones avoid the road, but only if the stations are in the right place and there are enough drones for the busiest days.
+> 🩸 *A trauma patient needs platelets now. The units exist, 10 km away, behind an hour of Seoul traffic.*
 
-Two facts from the data shaped the whole design.
+Blood is perishable (platelets last seven days), hospital demand spikes without warning, and every unit in Seoul travels by road from three regional blood centres. Drones skip the road, but only if the stations are in the right place and there are enough drones for the worst day.
 
-1. **Demand is extremely skewed.** Daily releases per hospital had a mean of 42.24 packs, a median of 5 and a maximum of 927. The top 10 % of hospitals account for more than half of all demand. Planning on the average would leave large hospitals short on exactly the days that matter.
-2. **The existing centres were not placed for drones.** Some hospitals are up to 13.73 km from their blood centre. That is fine for a van, but it decides whether a drone can make a round trip on one battery.
+Two facts from five years of Korean Red Cross data shaped everything:
 
-So the question became: *if stations were placed for real peak demand and real drone limits, how much shorter would deliveries be, and how many drones would it take?*
+1. **Demand is extremely skewed.** The mean is 42 packs a day per hospital, the median 5, the maximum 927. Plan for the average and the big hospitals run dry exactly when it matters.
+2. **The existing centres were not placed for drones.** A 13.73 km trip is fine for a van and decisive for a battery.
 
-Design decisions
-----------------
+**The question:** if stations were placed for real peak demand and real drone limits, how much shorter would deliveries be, and how many drones would it take?
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A[("🗃️ 937,409 release records<br/>2020 to 2024")]:::store --> B["🏥 366 hospitals<br/>2023 baseline"]:::input
+    B --> C["📈 Q95 daily demand<br/>plan for the bad day"]:::rule
+    C --> D["🔥 KDE heat map<br/>4,131 grid points"]:::ai
+    D --> E["📍 MCLP coverage<br/>4,038 candidate sites"]:::rule
+    C --> F["🧩 K-means<br/>3 service regions"]:::ai
+    E & F --> G["🏗️ One station per region<br/>min demand x distance"]:::rule
+    G --> H["🚁 Flight simulation<br/>Wingcopter 198, DJI FlyCart30"]:::hw
+    H --> I["📊 Coverage, distance, fleet size"]:::out
+    classDef input fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#E65100
+    classDef ai fill:#EDE7F6,stroke:#7E57C2,stroke-width:2px,color:#4527A0
+    classDef rule fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef store fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef out fill:#FCE4EC,stroke:#D81B60,stroke-width:2px,color:#880E4F
+    classDef warn fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    classDef hw fill:#ECEFF1,stroke:#546E7A,stroke-width:2px,color:#263238
+```
+
+1. **Demand.** Records are aggregated per hospital and date, the 95th percentile of each hospital's daily series is taken, and the result is rounded up to whole packs.
+2. **Candidates.** Seoul is covered with a 0.0045° grid (4,131 points). A demand-weighted Gaussian KDE scores each point, and an MCLP selects grid points that cover hospitals within 0.02°. Points with negligible demand, inside the Han River buffer or outside the city are removed, leaving 4,038 candidates.
+3. **Regions.** K-means splits the 366 hospitals into Western Seoul (121), Northeastern Seoul (100) and Gangnam/Songpa (145).
+4. **Stations.** In each region the candidate minimising the sum of Q95 times distance to its hospitals is chosen.
+5. **Fleet.** Each hospital needs `ceil(Q95 / packs per trip)` round trips a day. Flight time, 10 minutes of loading per hospital and charging at 50 % of flight time are summed per region against a 24-hour budget to get the minimum fleet.
+
+## 🧭 Design decisions
 
 | Decision | Alternative we rejected | Why |
 | --- | --- | --- |
@@ -38,30 +74,7 @@ Design decisions
 | Four operating scenarios (with and without loading and charging time) | One idealised scenario | Ignoring loading and charging gives 5 drones; including them gives 9 to 15. The gap is the operational reality |
 | Read the DJI 16 km range conservatively as round trip | Take 16 km as one-way | The manufacturer does not say which. Overstating range in a medical plan is the worse error |
 
-How it works
-------------
-
-```mermaid
-flowchart LR
-    A[937,409 release records<br/>2020 to 2024] --> B[2023 baseline<br/>366 hospitals]
-    B --> C[Q95 daily demand<br/>per hospital]
-    C --> D[KDE on 4,131 grid points]
-    D --> E[MCLP coverage<br/>4,038 candidate sites]
-    C --> F[K-means, k = 3<br/>service regions]
-    E --> G[One station per region<br/>min Q95 x distance]
-    F --> G
-    G --> H[Drone simulation<br/>Wingcopter 198, DJI FlyCart30<br/>4 scenarios]
-    H --> I[Coverage, distance,<br/>fleet size]
-```
-
-1. **Demand.** Records are aggregated per hospital and date, the 95th percentile of each hospital's daily series is taken, and the result is rounded up to whole packs.
-2. **Candidates.** Seoul is covered with a 0.0045° grid (4,131 points). A demand-weighted Gaussian KDE scores each point, and an MCLP selects grid points that cover hospitals within 0.02°. Points with negligible demand, inside the Han River buffer or outside the city are removed, leaving 4,038 candidates.
-3. **Regions.** K-means splits the 366 hospitals into Western Seoul (121), Northeastern Seoul (100) and Gangnam/Songpa (145).
-4. **Stations.** In each region the candidate minimising the sum of Q95 times distance to its hospitals is chosen.
-5. **Fleet.** Each hospital needs `ceil(Q95 / packs per trip)` round trips a day. Flight time, 10 minutes of loading per hospital and charging at 50 % of flight time are summed per region against a 24-hour budget to get the minimum fleet.
-
-Installation and usage
-----------------------
+## 🚀 Quick start
 
     cd paper
     pip install -r requirements.txt
@@ -72,8 +85,10 @@ Installation and usage
 
 The raw release records came from a public information disclosure request and are not redistributed; [paper/README.md](paper/README.md) lists what goes in `paper/data/` and what every script reproduces. The original competition notebooks are in [notebooks/2024_competition](notebooks/2024_competition).
 
-Evaluation
-----------
+## 📊 Evaluation
+
+> [!IMPORTANT]
+> Optimised stations cut total delivery distance by **39.8 %** (Wingcopter 198) and **34.0 %** (DJI FlyCart30) against the three existing blood centres, with every hospital in range.
 
 ### Coverage
 
@@ -123,8 +138,7 @@ Every configuration was replayed against all 2020 to 2024 daily demand and compl
 - 41 hospitals (11.2 %) are outside the DJI's conservative round-trip range and would need a supplementary station or multi-stop routes.
 - No validation by blood logistics or emergency medicine practitioners yet.
 
-What came next
---------------
+## 🔭 What came next
 
 1. **Competition (2024).** The first version won the Council President's Award (7th overall) at CO-Data Station. It compared the DJI FlyCart30 with the AIRBILITY AB-0 and used a simpler distance comparison.
 2. **Paper (2025 to 2026).** Reviewers pushed on exactly the places where the first version was weakest. Rebuilding every table found real bugs (see [docs/JOURNEY.md](docs/JOURNEY.md)). The corrected 39.8 % replaced the original 67.3 %, and the paper was accepted in APJIS on September 5, 2026.
@@ -135,8 +149,7 @@ What came next
    4. A planner-facing decision support tool where a blood centre operator changes the drone model, demand percentile and scenario and sees stations and fleet size update.
    5. Expert review with the Korean Red Cross and emergency departments.
 
-Repository layout
------------------
+## 🗂️ Repository layout
 
 | Path | Contents |
 | --- | --- |
@@ -146,7 +159,6 @@ Repository layout
 | `paper/data/` | The candidate grid with KDE and MCLP results |
 | `docs/JOURNEY.md` | Decision log from the competition to the paper |
 
-What I learned
---------------
+## 🧠 What I learned
 
 The optimisation model was the easy part. The answers moved most when the definition of demand changed (mean against Q95), when a hidden aggregation error was fixed (daily records counted as hospitals), and when an ambiguous specification was read honestly (the DJI range). Peer review taught me to rebuild a result from raw data with a script whose only job is to check it, before defending a number. The most striking number in our first version, a 67.3 % distance reduction, turned out to be a bug.
