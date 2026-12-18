@@ -22,6 +22,12 @@
 | Award | 2024 CO-Data Station, Council President's Award (7th overall) |
 | Stack | Python, pandas, SciPy (KDE), PuLP and CBC (MCLP), scikit-learn (K-means), GeoPandas, haversine |
 
+## 📌 Overview
+
+Where should drone stations for emergency blood delivery go in Seoul, and how many drones does each need? This project answers both from five years of real blood release records (937,409 rows from the Korean Red Cross) and 366 Seoul hospitals. Candidate sites come from demand density (KDE) and coverage optimisation (MCLP), hospitals are split into three service regions (K-means), and each region gets the station that minimises peak-demand-weighted distance. Two commercial drones are then simulated with their real range, speed, payload, loading and charging times.
+
+Compared with the three existing blood centres, the optimised stations cut total delivery distance by **39.8 % for the Wingcopter 198 and 34.0 % for the DJI FlyCart30**. All 366 hospitals are within the Wingcopter's range, and **15 Wingcopter 198 or 9 DJI FlyCart30 drones** cover peak daily demand with loading and charging included. The work started as a data science competition entry and became a first-author journal paper.
+
 ## 💡 Why this exists
 
 > 🩸 *A trauma patient needs platelets now. The units exist, 10 km away, behind an hour of Seoul traffic.*
